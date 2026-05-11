@@ -1,0 +1,20 @@
+.DS_Store
+.env
+.env.*
+*.log
+npm-debug.log*
+
+node_modules/
+dist/
+.omx/
+
+*.zip
+*.dmg
+*.exe
+*.blockmap
+
+# Local Finder aliases and one-off distribution helpers can contain machine-specific paths.
+MotionCue Mac 실행
+MotionCue Mac 실행
+MotionCue Mac 실행.command
+설치.command

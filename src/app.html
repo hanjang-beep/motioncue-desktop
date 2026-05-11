@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MotionCue</title>
+    <link rel="stylesheet" href="./app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div>
+            <h1>MotionCue</h1>
+            <p>차량 모션 큐</p>
+          </div>
+        </div>
+
+        <nav class="stepper" aria-label="설정 단계">
+          <button class="step-dot active" type="button" data-step-target="0"><span>01</span>연결</button>
+          <button class="step-dot" type="button" data-step-target="1"><span>02</span>최초 연동</button>
+          <button class="step-dot" type="button" data-step-target="2"><span>03</span>센서 연결</button>
+          <button class="step-dot" type="button" data-step-target="3"><span>04</span>조정</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span id="statusPill" class="status-pill">시작 중</span>
+          <p>승객으로 이동 중일 때만 사용하세요.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <section class="hero-glass">
+          <div class="hero-title">
+            <p class="eyebrow">Local motion overlay</p>
+            <h2>택시 안에서도 멀미 걱정 없이 노트북을 사용해 보세요.</h2>
+          </div>
+        </section>
+
+        <section class="deck" aria-live="polite">
+          <article class="slide active" data-step="0">
+            <div class="slide-heading">
+              <p class="step-label">01. Network</p>
+              <h3>휴대폰과 노트북을 같은 네트워크에 두기</h3>
+              <p id="bridgeHint">휴대폰 핫스팟이나 같은 Wi-Fi에 연결한 뒤 QR을 스캔하세요.</p>
+            </div>
+
+            <div class="platform-card">
+              <strong>휴대폰 종류 선택</strong>
+              <span>최초 연동 방식과 센서 연결 안내가 선택한 기기에 맞춰 바뀝니다.</span>
+              <div class="platform-switch" role="group" aria-label="휴대폰 종류">
+                <button id="platformAndroid" class="platform-option active" type="button">Android</button>
+                <button id="platformIos" class="platform-option" type="button">iPhone</button>
+              </div>
+            </div>
+
+            <div class="glass-list two-column">
+              <div>
+                <strong>핫스팟 사용</strong>
+                <span>휴대폰 핫스팟을 켠 뒤 노트북 Wi-Fi에서 해당 기기를 선택합니다.</span>
+              </div>
+              <div>
+                <strong>같은 Wi-Fi 사용</strong>
+                <span>인터넷 연결 여부와 무관하게 두 기기가 같은 로컬 네트워크면 됩니다.</span>
+              </div>
+            </div>
+
+            <div class="action-grid single-action">
+              <button id="refreshBridge" class="button primary" type="button">네트워크 새로고침</button>
+            </div>
+          </article>
+
+          <article class="slide" data-step="1">
+            <div class="slide-heading">
+              <p class="step-label">02. First Pairing</p>
+              <h3>최초 1회 인증서 연동</h3>
+              <p id="pairingSummary">첫 사용 때만 Android 폰에 인증서(.cer)를 설치합니다.</p>
+            </div>
+
+            <div class="cert-steps">
+              <strong id="pairingStepsTitle">Android에서 해야 할 일</strong>
+              <ol>
+                <li id="pairingStep1">QR 또는 주소로 <b>인증서(.cer)</b>를 열어 설치합니다.</li>
+                <li id="pairingStep2">보안 설정에서 MotionCue Local CA 인증서를 신뢰합니다.</li>
+                <li id="pairingStep3">설치가 끝나면 센서 QR을 다시 열어 연결합니다.</li>
+              </ol>
+            </div>
+
+            <div class="pairing-stage">
+              <div class="qr-card compact">
+                <p id="pairingCardLabel">인증서</p>
+                <div class="qr-slot qr-slot-small">
+                  <img id="caQr" class="ca-qr" alt="Certificate profile QR code" />
+                  <div id="caQrEmpty" class="qr-empty" hidden>인증서 QR을 준비하는 중입니다.</div>
+                </div>
+                <button id="openProfile" class="button secondary" type="button">인증서 열기</button>
+              </div>
+            </div>
+
+            <div class="url-stack">
+              <label id="pairingUrlLabel" for="caProfileUrl">인증서 주소</label>
+              <input id="caProfileUrl" readonly />
+            </div>
+
+            <div class="action-grid">
+              <button class="button primary" type="button" data-next-step>센서 연결로</button>
+            </div>
+          </article>
+
+          <article class="slide" data-step="2">
+            <div class="slide-heading">
+              <p class="step-label">03. Sensor</p>
+              <h3>휴대폰 센서 연결</h3>
+              <p id="sensorSummary">센서 QR을 스캔한 뒤 휴대폰에서 모션 센서를 시작합니다.</p>
+            </div>
+
+            <div class="helper-steps">
+              <strong id="sensorFlowTitle">QR 접속 후 진행</strong>
+              <ol>
+                <li id="sensorStep1">QR 접속 후 센서 페이지를 엽니다.</li>
+                <li id="sensorStep2">필요하면 브라우저의 모션 센서 권한을 허용합니다.</li>
+                <li id="sensorStep3">접속이 완료되면 <b>모션 센서 시작</b>을 누릅니다.</li>
+              </ol>
+            </div>
+
+            <div class="qr-stage single-qr">
+              <div class="qr-card">
+                <p>센서</p>
+                <div class="qr-slot qr-slot-large">
+                  <img id="qr" class="qr" alt="Sensor URL QR code" />
+                  <div id="qrEmpty" class="qr-empty" hidden>센서 QR을 준비하는 중입니다.</div>
+                </div>
+                <button id="openSensor" class="button secondary" type="button">브라우저에서 열기</button>
+              </div>
+            </div>
+
+            <div class="url-stack">
+              <label for="sensorUrl">센서 주소</label>
+              <input id="sensorUrl" readonly />
+            </div>
+
+            <details class="candidate-box">
+              <summary>QR이 안 열릴 때 다른 주소 보기</summary>
+              <div id="candidateList" class="candidate-list"></div>
+            </details>
+
+            <div class="sensor-glass">
+              <div>
+                <span>센서 상태</span>
+                <strong id="telemetrySource">모션 데이터를 기다리는 중</strong>
+              </div>
+              <div class="meters">
+                <div><span>X</span><strong id="meterX">0.00</strong></div>
+                <div><span>Y</span><strong id="meterY">0.00</strong></div>
+                <div><span>Z</span><strong id="meterZ">0.00</strong></div>
+              </div>
+            </div>
+
+            <div class="action-grid">
+              <button class="button primary" type="button" data-next-step>조정으로</button>
+            </div>
+          </article>
+
+          <article class="slide" data-step="3">
+            <div class="slide-heading">
+              <p class="step-label">04. Adjust</p>
+              <h3>오버레이와 점의 느낌 조정하기</h3>
+              <p>기준 자세를 보정하고, 민감도와 점의 표시 방식을 조정합니다.</p>
+            </div>
+
+            <div class="control-strip">
+              <button id="toggleOverlay" class="button primary" type="button">오버레이 숨기기</button>
+              <button id="calibrate" class="button" type="button">현재 자세 보정</button>
+            </div>
+
+            <div class="field toggle-field">
+              <div>
+                <label for="simulation">시뮬레이션 모드</label>
+                <span>휴대폰 센서가 없을 때 테스트 움직임을 사용합니다.</span>
+              </div>
+              <input id="simulation" type="checkbox" />
+            </div>
+
+            <div class="control-grid">
+              <div class="field">
+                <label for="sensitivity">반응 민감도 <output id="sensitivityValue"></output></label>
+                <input id="sensitivity" type="range" min="8" max="90" step="1" />
+              </div>
+
+              <div class="field">
+                <label for="dotCount">기본 점 개수 <output id="dotCountValue"></output></label>
+                <input id="dotCount" type="range" min="6" max="28" step="1" />
+              </div>
+
+              <div class="field">
+                <label for="dotSize">점 크기 <output id="dotSizeValue"></output></label>
+                <input id="dotSize" type="range" min="4" max="20" step="1" />
+              </div>
+
+              <div class="field">
+                <label for="opacity">점 투명도 <output id="opacityValue"></output></label>
+                <input id="opacity" type="range" min="0.16" max="1" step="0.01" />
+              </div>
+            </div>
+
+            <div class="split-fields">
+              <div class="field">
+                <label for="pattern">움직임 패턴</label>
+                <select id="pattern">
+                  <option value="paired">기본</option>
+                  <option value="staggered">엇갈림</option>
+                  <option value="rail">레일</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="color">도트 색상</label>
+                <input id="color" type="color" />
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="deck-nav">
+          <button id="prevStep" class="button ghost" type="button">이전</button>
+          <div class="progress"><span id="stepProgress"></span></div>
+          <button id="nextStep" class="button primary" type="button">다음</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
